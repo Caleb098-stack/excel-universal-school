@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Excel Universal School</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI', Arial, sans-serif;}
+body{background:#f4f4f4;scroll-behavior:smooth;}
+nav{background:#002147;color:white;display:flex;justify-content:space-between;align-items:center;padding:15px 40px;position:sticky;top:0;z-index:100;}
+.logo{display:flex;align-items:center;gap:15px;}
+.logo img{width:100px;height:100px;border-radius:50%;object-fit:cover;}
+nav ul{display:flex;gap:20px;list-style:none;}
+nav a{color:white;text-decoration:none;font-weight:500;transition:0.3s;}
+nav a:hover{color:#00aaff;}
+.address{background:#00aaff;text-align:center;padding:12px;font-weight:bold;}
+.address a{color:white;text-decoration:none;}
+.hero{height:90vh;position:relative;background:url('https://images.unsplash.com/photo-1580582932707-520aed937b7b') center/cover no-repeat;display:flex;justify-content:center;align-items:center;}
+.hero::before{content:'';position:absolute;width:100%;height:100%;background:rgba(0,0,0,0.5);}
+.hero-content{position:relative;text-align:center;color:white;animation:fadeIn 1.5s ease-in-out;}
+.hero-content h1{font-size:50px;margin-bottom:15px;}
+.hero-content p{font-size:22px;font-style:italic;margin-bottom:25px;}
+.btn{background:#00aaff;padding:12px 25px;color:white;text-decoration:none;border-radius:8px;font-weight:600;transition:0.3s;}
+.btn:hover{background:#0088cc;}
+section{padding:60px 20px;text-align:center;}
+section h2{font-size:36px;margin-bottom:20px;color:#002147;}
+section p{font-size:18px;max-width:800px;margin:auto;}
+/* FILTER BUTTONS */
+.filters{margin-bottom:20px;}
+.filters button{margin:5px;padding:10px 15px;border:none;border-radius:5px;background:#002147;color:white;cursor:pointer;font-weight:500;transition:0.3s;}
+.filters button.active,.filters button:hover{background:#00aaff;}
+/* GALLERY GRID */
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px;}
+.gallery-item{display:none;width:100%;height:220px;object-fit:cover;border-radius:12px;cursor:pointer;transform:scale(0.85);opacity:0;transition:0.4s ease, transform 0.3s ease;}
+.gallery-item.show{display:block;transform:scale(1);opacity:1;}
+.gallery-item:hover{transform:scale(1.05);}
+.lightbox{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);display:none;justify-content:center;align-items:center;z-index:200;}
+.lightbox img{max-width:80%;max-height:80%;border-radius:10px;}
+/* CONTACT */
+#contact form{display:flex;flex-direction:column;max-width:500px;margin:auto;gap:15px;}
+#contact input,#contact textarea{padding:10px;border-radius:5px;border:1px solid #ccc;}
+#contact button{background:#002147;color:white;border:none;padding:12px;border-radius:8px;font-weight:600;cursor:pointer;transition:0.3s;}
+#contact button:hover{background:#00aaff;}
+/* FOOTER */
+footer{background:#001530;color:white;padding:40px 20px;}
+.footer-container{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;}
+.footer-container div{margin:10px;}
+.footer-container h3,h4{margin-bottom:10px;}
+.footer-container a{color:white;text-decoration:none;margin-right:15px;font-size:20px;}
+.footer-container a:hover{color:#00aaff;}
+.socials a{font-size:25px;margin-right:15px;transition:0.3s;}
+.socials a:hover{color:#00aaff;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+@media(max-width:768px){nav{flex-direction:column;gap:10px;}.logo img{width:70px;height:70px;}.hero-content h1{font-size:32px;}.hero-content p{font-size:18px;}}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+<div class="logo">
+<img src="logo.jpeg" alt="School Logo">
+<span>Excel Universal School</span>
+</div>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#academics">Academics</a></li>
+<li><a href="#gallery">Gallery</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<!-- ADDRESS -->
+<div class="address">
+<a href="https://www.google.com/maps/search/?api=1&query=Plot+46+Gbazango+Extension+Kubwa+Abuja" target="_blank">
+📍 Plot 39 Gbazango Extension, Kubwa, Abuja
+</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+<div class="hero-content">
+<h1>Welcome to Excel Universal School</h1>
+<p><em>Leaders of Tomorrow</em></p>
+<a href="#contact" class="btn">Apply Now</a>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<h2>About Us</h2>
+<p>Excel Universal School is committed to nurturing leaders of tomorrow, providing a world-class education and values-driven environment.</p>
+</section>
+
+<!-- ACADEMICS -->
+<section id="academics">
+<h2>Academics</h2>
+<p>We offer a broad curriculum with focus on sciences, arts, technology, and leadership programs designed to inspire curiosity and excellence.</p>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+<h2>Gallery</h2>
+<div class="filters">
+<button class="filter-btn active" onclick="filterSelection('all', this)">All</button>
+<button class="filter-btn" onclick="filterSelection('interhouse', this)">Inter-House</button>
+<button class="filter-btn" onclick="filterSelection('career', this)">Career Day</button>
+<button class="filter-btn" onclick="filterSelection('cultural', this)">Cultural Day</button>
+<button class="filter-btn" onclick="filterSelection('white', this)">White Day</button>
+<button class="filter-btn" onclick="filterSelection('education', this)">Educational Activities</button>
+<button class="filter-btn" onclick="filterSelection('graduation', this)">Graduation</button>
+</div>
+<div class="gallery">
+<!-- Interhouse -->
+<img src="inter1.jpeg" class="gallery-item interhouse">
+<img src="inter2.jpeg" class="gallery-item interhouse">
+<img src="inter3.jpeg" class="gallery-item interhouse">
+<!-- Career -->
+<img src="career1.jpeg" class="gallery-item career">
+<img src="career2.jpeg" class="gallery-item career">
+<!-- Cultural -->
+<img src="cultural1.jpeg" class="gallery-item cultural">
+<img src="cultural2.jpeg" class="gallery-item cultural">
+<!-- White Day -->
+<img src="white1.jpeg" class="gallery-item white">
+<!-- Education -->
+<img src="edu1.jpeg" class="gallery-item education">
+<img src="edu2.jpeg" class="gallery-item education">
+<!-- Graduation -->
+<img src="grad1.jpeg" class="gallery-item graduation">
+<img src="grad2.jpeg" class="gallery-item graduation">
+</div>
+</section>
+
+<div class="lightbox" id="lightbox"><img></div>
+
+<!-- CONTACT -->
+<section id="contact">
+<h2>Contact Us</h2>
+<form action="mailto:folashadeojo9@gmail.com" method="POST" enctype="text/plain">
+<input type="text" name="name" placeholder="Name" required>
+<input type="email" name="email" placeholder="Email" required>
+<textarea name="message" placeholder="Message" rows="5" required></textarea>
+<button type="submit">Send Message</button>
+</form>
+<p>Call: <a href="tel:08034965220">08034965220</a></p>
+<p>WhatsApp: <a href="https://wa.me/2348034965220">08034965220</a></p>
+<p>TikTok: <a href="https://www.tiktok.com/@excelprepuniversalschool" target="_blank">@excelprepuniversalschool</a></p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="footer-container">
+<div>
+<h3>Excel Universal School</h3>
+</div>
+<div>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#academics">Academics</a>
+<a href="#gallery">Gallery</a>
+<a href="#contact">Contact</a>
+</div>
+<div class="socials">
+<a href="https://www.tiktok.com/@excelprepuniversalschool" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
+<a href="#"><i class="fa-brands fa-facebook"></i></a>
+<a href="#"><i class="fa-brands fa-instagram"></i></a>
+</div>
+</footer>
+
+<script>
+// FILTER FUNCTION
+function filterSelection(category, btn){
+let items=document.querySelectorAll('.gallery-item');
+let buttons=document.querySelectorAll('.filter-btn');
+buttons.forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+items.forEach(item=>{
+item.classList.remove('show');
+if(category==='all'||item.classList.contains(category)){
+setTimeout(()=>{item.classList.add('show');},100);
+}
+});
+}
+filterSelection('all', document.querySelector('.filter-btn.active'));
+
+// LIGHTBOX
+const imgs=document.querySelectorAll('.gallery-item');
+const lightbox=document.getElementById('lightbox');
+const lbImg=lightbox.querySelector('img');
+imgs.forEach(img=>{img.onclick=()=>{lightbox.style.display='flex';lbImg.src=img.src;}});
+lightbox.onclick=()=>lightbox.style.display='none';
+</script>
+
+</body>
+</html>
